@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>东莞话 · 随身读 — 东莞方言日常用语释义</title>
+<style>
+  :root{
+    --page:#f1f0ee;          /* 页面浅灰 */
+    --header:#514f4c;        /* 头部深灰 */
+    --card:#ffffff;          /* 卡片白 */
+    --ink:#1f1f1f;           /* 主文字 */
+    --ink-soft:#6b6b6b;      /* 次要文字 */
+    --ink-faint:#9a9a9a;     /* 弱文字 */
+    --gold:#e8a33d;          /* 金橙（眉题） */
+    --pink-bar:#f4d7e1;      /* 头部粉色搜索 */
+    --crimson:#9c2740;       /* 「全部」胶囊深酒红 */
+    /* 各分类强调色（浅底深色，保证可读） */
+    --c0:#e8a33d;  --c1:#d96a94;  --c2:#e07a3f;
+    --c3:#c94b74;  --c4:#6faa52;  --c5:#d3543a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--page);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:0 18px}
+
+  /* ============ 深色头部 ============ */
+  header.hero{
+    background:var(--header);
+    border-radius:0 0 28px 28px;
+    padding:44px 0 40px;
+    margin-bottom:26px;
+  }
+  .kicker{
+    color:var(--gold);
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:.22em;
+    margin-bottom:14px;
+  }
+  h1{
+    color:#fff;
+    font-size:clamp(30px,6vw,42px);
+    font-weight:800;
+    letter-spacing:.02em;
+    line-height:1.25;
+  }
+  .hero .sub{
+    color:rgba(255,255,255,.72);
+    font-size:16px;
+    margin-top:10px;
+  }
+  .hero-search{
+    margin-top:26px;
+    background:var(--pink-bar);
+    border-radius:14px;
+    padding:14px 18px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .hero-search svg{width:18px;height:18px;flex:0 0 auto;stroke:#a35b74;fill:none;stroke-width:2;stroke-linecap:round}
+  .hero-search input{
+    flex:1;border:none;outline:none;background:transparent;
+    font-size:15px;color:#6d3550;
+  }
+  .hero-search input::placeholder{color:#a35b74}
+
+  /* ============ 搜索与分类胶囊 ============ */
+  .search-plain{
+    background:var(--card);
+    border-radius:16px;
+    box-shadow:0 1px 4px rgba(0,0,0,.06);
+    padding:16px 20px;
+    display:flex;align-items:center;gap:10px;
+    margin-bottom:18px;
+  }
+  .search-plain svg{width:18px;height:18px;flex:0 0 auto;stroke:var(--ink-faint);fill:none;stroke-width:2;stroke-linecap:round}
+  .search-plain input{
+    flex:1;border:none;outline:none;background:transparent;
+    font-size:16px;color:var(--ink);
+  }
+  .search-plain input::placeholder{color:var(--ink-faint)}
+
+  .chips{
+    display:flex;gap:10px;
+    overflow-x:auto;
+    padding:2px 2px 6px;
+    scrollbar-width:none;
+  }
+  .chips::-webkit-scrollbar{display:none}
+  .chip{
+    flex:0 0 auto;
+    border:none;outline:none;cursor:pointer;
+    background:var(--card);
+    color:#333;
+    font-size:15px;
+    padding:10px 20px;
+    border-radius:999px;
+    box-shadow:0 1px 4px rgba(0,0,0,.06);
+    transition:transform .15s, background .15s, color .15s;
+    font-family:inherit;
+  }
+  .chip:hover{transform:translateY(-2px)}
+  .chip.active{background:var(--crimson);color:#fff;font-weight:600}
+  .chip.active.cat-chip{background:var(--cat,var(--crimson))}
+
+  .count-line{
+    color:var(--ink-faint);
+    font-size:14px;
+    margin:14px 0 6px;
+  }
+  .count-line b{color:var(--ink-soft);font-weight:600}
+
+  /* ============ 分类区块与词条卡片 ============ */
+  section.cat{margin-top:30px}
+  .cat-title{
+    display:flex;align-items:center;gap:12px;
+    margin-bottom:14px;
+    scroll-margin-top:16px;
+  }
+  .cat-title .bar{
+    width:5px;height:22px;border-radius:3px;
+    background:var(--cat,var(--pink-bar));
+  }
+  .cat-title h2{font-size:19px;font-weight:800;letter-spacing:.02em}
+  .cat-title .num{color:var(--ink-faint);font-size:13px;font-weight:400;margin-left:2px}
+
+  .card{
+    background:var(--card);
+    border-radius:16px;
+    box-shadow:0 1px 4px rgba(0,0,0,.06);
+    padding:18px 20px;
+    margin-bottom:12px;
+    transition:transform .15s, box-shadow .15s;
+  }
+  .card:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.09)}
+  .card .term{font-size:17.5px;font-weight:700;color:var(--ink);letter-spacing:.02em}
+  .card .meaning{margin-top:6px;font-size:15px;color:var(--ink-soft)}
+
+  .hidden{display:none !important}
+  .no-result{
+    text-align:center;color:var(--ink-faint);
+    padding:70px 0 40px;font-size:15px;letter-spacing:.1em;
+  }
+
+  footer{
+    text-align:center;
+    color:var(--ink-faint);
+    font-size:13px;
+    padding:36px 0 44px;
+  }
+
+  @media (max-width:480px){
+    header.hero{padding:36px 0 34px}
+    .card{padding:16px 18px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ======== 头部 ======== -->
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">DONGGUAN · DAILY DIALECT</div>
+    <h1>东莞话 · 随身读</h1>
+    <p class="sub">东莞方言日常用语释义</p>
+    <div class="hero-search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+      <input id="searchHero" type="search" placeholder="按主题查找方言词，或输入方言、普通话释义搜索。" autocomplete="off">
+    </div>
+  </div>
+</header>
+
+<!-- ======== 主体 ======== -->
+<main class="wrap">
+  <div class="search-plain">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+    <input id="searchMain" type="search" placeholder="搜索方言或普通话释义" autocomplete="off">
+  </div>
+
+  <div class="chips" id="chips" role="tablist" aria-label="分类筛选">
+    <button class="chip active" data-cat="-1">全部</button>
+    <!-- 分类胶囊由脚本生成 -->
+  </div>
+
+  <p class="count-line">共 <b id="count">0</b> 条方言用语</p>
+
+  <div id="content"></div>
+</main>
+
+<footer>东莞方言日常用语分类整理 · 乡音不改，粤语常新</footer>
+
+<script>
+/* ================== 数据 ================== */
+const DATA = [
+  { name:"行为动作",
+    items:[
+      ["始处 / 始度 / 始埞","什么地方"],
+      ["嫽","玩"],
+      ["去始处嫽 / 去边度嫽","去哪里玩"],
+      ["出去嫽","出去玩"],
+      ["哦保归","别怕"],
+      ["视埋眼","闭眼"],
+      ["腰饭","盛饭、添饭"],
+      ["剪毛","剪头发"],
+      ["食饭唔曾","吃饭了吗"],
+      ["唔塞你","不理你"],
+      ["求埋","躲起来"],
+      ["缘过去","爬过去"],
+      ["担高","抬起来"],
+      ["放葫芦","吹水、车大炮、骗人"],
+      ["诈假意","假装骗人"],
+      ["搏大雾","猜对了"],
+      ["斗肆","集体聚餐"],
+      ["㧬","推"],
+      ["奶啲","带"],
+      ["摸屎盲儿 / 暗屎鸡盲","捉迷藏"],
+      ["打喊饿 / 擘嘴擘鼻","打哈欠"],
+      ["瞌眼睏","打瞌睡"],
+      ["打鼻寒","打呼噜"],
+      ["浪口","漱口"],
+      ["打冷震","打冷颤"],
+      ["讲大话","撒谎"],
+      ["弄法","变魔术"],
+      ["烧炮仗","放鞭炮"],
+      ["返归","回家"],
+      ["稳笨贼","占人便宜或捉弄人"],
+      ["扫尘","过年前大扫除"],
+      ["包剪𢱕","石头剪刀布"],
+      ["捉棋 / 车棋 / 喐棋","下棋"],
+      ["打𠵿","打扑克"],
+      ["打麻雀","打麻将"],
+      ["讲古仔","讲故事"],
+      ["豉埋眼","闭眼"],
+      ["打乞嗤","打喷嚏"],
+      ["㪗","休息"],
+      ["起身","起床"],
+      ["洗身 / 冲凉","洗澡"],
+      ["起屋","盖房子"]
+    ]},
+  { name:"时间",
+    items:[
+      ["家下","现在"],
+      ["旧时","以前"],
+      ["出年","明年"],
+      ["听日","明天"],
+      ["寻晚","昨晚"],
+      ["今朝","今天早上"],
+      ["成日","整天"],
+      ["天后","天亮"],
+      ["日头","白天"],
+      ["齐黑","傍晚"],
+      ["晚头夜","晚上"],
+      ["即五","马上"],
+      ["头先","刚才"],
+      ["勤先","刚刚"],
+      ["论日","经常"],
+      ["闲时","平时、日常"],
+      ["做年","新年"],
+      ["疾牙间","突然间"],
+      ["嘻晗晗","马上"],
+      ["朝头早","早晨"],
+      ["上昼","上午"],
+      ["晏昼","中午"],
+      ["下昼","下午"],
+      ["挨晚 / 齐黑","傍晚"],
+      ["晚头夜 / 晚黑","夜晚"],
+      ["做冬","冬至"],
+      ["年三十晚","除夕"],
+      ["热头晒屎肚","太阳升得很高，已经照到睡在床上的人的肚皮了。比喻时间不早了"]
+    ]},
+  { name:"地点场所",
+    items:[
+      ["下间","厨房"],
+      ["天下","大厅"],
+      ["麻口","外面"],
+      ["栏河","栏杆"],
+      ["上高","上面"],
+      ["下低","下面"],
+      ["尾底","后面"]
+    ]},
+  { name:"物品服饰",
+    items:[
+      ["当当铲","装垃圾的小簸箕"],
+      ["一旧水","一百块"],
+      ["三角雕","内裤"],
+      ["秋争谢","凉鞋"],
+      ["牛春B","气球"],
+      ["纸鹞","风筝"],
+      ["扒龙船","划龙舟"],
+      ["咸草","莞草"],
+      ["柜台桶","抽屉"],
+      ["棉衲","棉衣"],
+      ["手鈪","手镯"]
+    ]},
+  { name:"生物",
+    items:[
+      ["囊蚭","蜻蜓"],
+      ["姑蝇","苍蝇"],
+      ["囊蜋","蝉、知了"],
+      ["囊蜋喊，荔枝黄","蝉鸣时节荔枝成熟"],
+      ["蚶蛽","臭屁虫"],
+      ["炮足","蜈蚣"],
+      ["蠄蟧","蜘蛛"],
+      ["麻必","麻雀"],
+      ["沙敛","杨桃"],
+      ["菠薐菜","菠菜"],
+      ["番瓜","南瓜"],
+      ["禾䘆","蚯蚓"],
+      ["蛤","青蛙"]
+    ]},
+  { name:"人物与身体部位",
+    items:[
+      ["夫娘","妇女"],
+      ["下扒","下巴"],
+      ["鼻哥隆","鼻孔"],
+      ["肋赤下","腋下"],
+      ["屎肚","肚子"],
+      ["屎肚饿","肚子饿"],
+      ["牙臼铲","爱顶嘴的人"],
+      ["始个","哪个"],
+      ["乜谁","谁"],
+      ["隔离邻舍","邻居"],
+      ["眼核 / 眼公","眼珠"],
+      ["鼻哥","鼻子"],
+      ["背脢","背部"],
+      ["夹团","屁股"],
+      ["斗木佬","木匠"],
+      ["丈人佬","岳父"],
+      ["丈人婆","岳母"],
+      ["花名","绰号"]
+    ]},
+  { name:"形容词与状态",
+    items:[
+      ["巴闭","厉害、了不起"],
+      ["好狂","害怕"],
+      ["食休","吃过了"],
+      ["来休","来了"],
+      ["呤咄休","很亮"],
+      ["甜啲休","很甜"],
+      ["咸拧休","很咸"],
+      ["红痴休","很红"],
+      ["黑摸休","很黑"],
+      ["绿汁休","很绿"],
+      ["冻铁休","很冷"],
+      ["瘦蜢休","很瘦"],
+      ["肥嘟休","很胖"],
+      ["赖虱 / 咸湿","脏"],
+      ["生湿 / 怕丑","害羞"],
+      ["伶俐","干净"],
+      ["恳尽","认真、勤奋"],
+      ["即溜","一直"],
+      ["易摸","轻轻"],
+      ["腻落","汗水粘粘糊糊"],
+      ["黑人憎","好讨人厌"],
+      ["黑么休","焦了、糊了"],
+      ["好大种","很普通"],
+      ["敢无零","惊叹"],
+      ["斩怪","出乎意料、糟糕、事情不妙"],
+      ["打头里尖","对感兴趣的事特别积极"],
+      ["漏受；巢皮伊哟","不修边幅"],
+      ["越话越屎出","非要"],
+      ["好劳气；劳死口气","操心"],
+      ["打天打鸭","无厘头、荒谬"],
+      ["乱噏抄急","胡说八道"],
+      ["甩皮甩抓","残旧、破旧"],
+      ["唔凑够","不舒服"],
+      ["自在","舒服"],
+      ["欢喜","高兴"],
+      ["祓除；匹除；布鬼见","不稀罕"],
+      ["盲塞；硬颈","很固执、不讲道理"],
+      ["起烟","自大、爱装"],
+      ["唔甩核","说话口齿不清"],
+      ["离行离拉","差得远"],
+      ["钢样","这样"],
+      ["是但 / 求其 / 假意","随便弄一下"],
+      ["冚嗪唥","全部"],
+      ["半呤吭","半截"],
+      ["无咸无味","没有味道。事物枯燥"],
+      ["打白肋赤","光着上身、光膀子"],
+      ["打髀冻","光着下身"],
+      ["点屎文脚字","说话爱拽词、装斯文"],
+      ["头毛鸡仔","全身"],
+      ["合埋齐计","一起"],
+      ["拿拿黐","粘粘的"],
+      ["腊腊令","很干净、锃亮"],
+      ["立立乱","乱七八糟"],
+      ["冻贴贴","冷冰冰"],
+      ["滑潺潺","滑溜溜、表面粘腻"],
+      ["卡势","贬义地说人了不起、摆威风"],
+      ["牙烟","危险、吓人"],
+      ["唔臭米气","幼稚、不中用或不近人情"],
+      ["娘胲；宁械","常用来夸小孩听话、懂事"],
+      ["生咸鱼","无脑，做事不经大脑"],
+      ["百厌 / 费事","调皮"],
+      ["懒大食","懒"],
+      ["懵","傻"],
+      ["争一啲","差一点"],
+      ["实系 / 直情","肯定"],
+      ["当估","可能"],
+      ["得人劲","讨人喜欢"],
+      ["皱皮二叔公","很皱"],
+      ["水流汤渧","东西没干，水滴外流"],
+      ["揽头揽劲","勾肩搭背"],
+      ["八身八势","老往别人身上靠"],
+      ["实古力的","非常坚实"],
+      ["无千打万 / 无千无万","成千上万"],
+      ["时哩沙啦","形容动作快"],
+      ["赶喉赶命","着急赶着完成任务"],
+      ["好小何","很少有，很少见"],
+      ["尖必咧","（顶端）尖锐"],
+      ["倔擂槌","（顶端）又秃又平"],
+      ["碗脚菜","吃剩的菜。穿在里面的衣服或裤子在下面露出一截，被戏称“打出碗脚菜”"],
+      ["特僧 / 特自 / 特登","故意"],
+      ["起（休）尘起（休）烟","烟尘滚滚。自以为了不起"],
+      ["皓","亮"]
+    ]},
+  { name:"常用口语短句",
+    items:[
+      ["起C树","在哪里"],
+      ["我C地","我不知道"],
+      ["个","谁"],
+      ["除","感叹、反感"],
+      ["扯气鸭乱","乱说"],
+      ["知头知路","熟悉门路，掌握办事规律"],
+      ["搞埋群队","结成一伙"],
+      ["掉髀走","赶紧跑"],
+      ["过休龙","走过头；超过预定目标"],
+      ["走甩髀","飞快地跑"],
+      ["赌屎彩","碰运气"],
+      ["打白水","说慌话"],
+      ["发木独","发呆"],
+      ["睇来凑","视情况而定，看着办"],
+      ["报鬼见","一点也不稀罕"],
+      ["走得快好世界，走得迟冇便宜","鼓励快跑、加油的意思"],
+      ["食咸解 / 食口果","吃零食"]
+    ]},
+  { name:"食物",
+    items:[
+      ["油炸鬼","油条"],
+      ["沙莲","杨桃"],
+      ["牛草皮","牛肚"],
+      ["长劲","烧鹅（大岭山说法）"],
+      ["地豆","花生（厚街说法）"],
+      ["鱼龙","年糕"],
+      ["鸡膥","鸡蛋"],
+      ["滚水","开水（喝的）"],
+      ["素","馅儿"],
+      ["水团","汤圆"],
+      ["咸圆","咸汤圆"]
+    ]}
+];
+
+/* ================== 渲染 ================== */
+const CN = "一二三四五六七八九";
+const ACCENTS = ["var(--c0)","var(--c1)","var(--c2)","var(--c3)","var(--c4)","var(--c5)"];
+const contentEl = document.getElementById("content");
+const chipsEl   = document.getElementById("chips");
+let total = 0;
+
+DATA.forEach((cat,ci)=>{
+  total += cat.items.length;
+  const accent = ACCENTS[ci % ACCENTS.length];
+
+  const sec = document.createElement("section");
+  sec.className = "cat";
+  sec.id = "cat-"+ci;
+  sec.style.setProperty("--cat",accent);
+
+  const title = document.createElement("div");
+  title.className = "cat-title";
+  const bar = document.createElement("span"); bar.className="bar";
+  const h2 = document.createElement("h2");
+  h2.textContent = cat.name;
+  const num = document.createElement("span"); num.className="num";
+  num.textContent = `${CN[ci]} · ${cat.items.length} 条`;
+  title.appendChild(bar); title.appendChild(h2); title.appendChild(num);
+
+  sec.appendChild(title);
+  cat.items.forEach(([term,meaning])=>{
+    const card = document.createElement("div");
+    card.className = "card";
+    card.dataset.search = (term+" "+meaning).toLowerCase();
+    const t = document.createElement("div"); t.className="term"; t.textContent=term;
+    const m = document.createElement("div"); m.className="meaning"; m.textContent=meaning;
+    card.appendChild(t); card.appendChild(m);
+    sec.appendChild(card);
+  });
+  contentEl.appendChild(sec);
+
+  // 分类胶囊
+  const chip = document.createElement("button");
+  chip.className = "chip cat-chip";
+  chip.dataset.cat = ci;
+  chip.textContent = cat.name;
+  chip.style.setProperty("--cat",accent);
+  chipsEl.appendChild(chip);
+});
+document.getElementById("count").textContent = total;
+
+/* ================== 筛选 + 搜索 ================== */
+let activeCat = -1;
+const searchHero = document.getElementById("searchHero");
+const searchMain = document.getElementById("searchMain");
+
+function applyFilter(){
+  const q = searchMain.value.trim().toLowerCase();
+  let anyVisible = false;
+  document.querySelectorAll("section.cat").forEach(sec=>{
+    const catIdx = parseInt(sec.id.slice(4),10);
+    const catHit = activeCat === -1 || activeCat === catIdx;
+    let secHas = false;
+    sec.querySelectorAll(".card").forEach(card=>{
+      const hit = catHit && (!q || card.dataset.search.includes(q));
+      card.classList.toggle("hidden",!hit);
+      if(hit) secHas = true;
+    });
+    sec.classList.toggle("hidden",!secHas);
+    if(secHas) anyVisible = true;
+  });
+  let nr = document.getElementById("noResult");
+  if(!anyVisible){
+    if(!nr){
+      nr = document.createElement("div");
+      nr.id="noResult"; nr.className="no-result";
+      nr.textContent = "没有找到匹配的方言用语";
+      contentEl.appendChild(nr);
+    }
+  }else if(nr){ nr.remove(); }
+  // 计数跟随筛选结果
+  document.getElementById("count").textContent =
+    document.querySelectorAll(".card:not(.hidden)").length;
+}
+
+function setCat(ci){
+  activeCat = ci;
+  chipsEl.querySelectorAll(".chip").forEach(c=>{
+    c.classList.toggle("active", parseInt(c.dataset.cat,10) === ci);
+  });
+  applyFilter();
+  // 筛选分类时滚到该区块；选全部回到顶部
+  if(ci === -1){ window.scrollTo({top:0,behavior:"smooth"}); }
+  else{ document.getElementById("cat-"+ci).scrollIntoView({behavior:"smooth",block:"start"}); }
+}
+chipsEl.addEventListener("click",e=>{
+  const chip = e.target.closest(".chip");
+  if(chip) setCat(parseInt(chip.dataset.cat,10));
+});
+
+// 两个搜索框内容同步
+searchMain.addEventListener("input",()=>{ searchHero.value = searchMain.value; applyFilter(); });
+searchHero.addEventListener("input",()=>{ searchMain.value = searchHero.value; applyFilter(); });
+</script>
+</body>
+</html>
